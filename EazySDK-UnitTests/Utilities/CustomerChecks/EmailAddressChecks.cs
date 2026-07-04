@@ -40,6 +40,12 @@ namespace EazySDK_UnitTests
         {
             var result = Check.CheckEmailAddressIsCorrectlyFormatted("tes@temailcom");
         }
+        [TestMethod]
+        [ExpectedException(typeof(EazySDK.Exceptions.InvalidParameterException))]
+        public void TestDoesNotAcceptEmailWithDotBeforeAt()
+        {
+            Check.CheckEmailAddressIsCorrectlyFormatted("user.@email.com");
+        }
     }
 }
 

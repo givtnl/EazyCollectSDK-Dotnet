@@ -51,6 +51,14 @@ namespace EazySDK.Utilities
         /// </returns>
         public bool CheckEmailAddressIsCorrectlyFormatted(string EmailAddress)
         {
+            var atIndex = EmailAddress.IndexOf('@');
+            if (atIndex > 0 && EmailAddress[atIndex - 1] == '.')
+            {
+                throw new Exceptions.InvalidParameterException(
+                    string.Format("{0} is not a valid email address. Please double check the email address and re-submit.", EmailAddress)
+                    );
+            }
+
             Regex search = new Regex("(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\\.[a-zA-Z0-9-.]+$)");
             var result = search.IsMatch(EmailAddress);
 
